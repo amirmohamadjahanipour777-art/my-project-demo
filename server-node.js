@@ -1,41 +1,68 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
+import http from 'http';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const app = express();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const PORT = process.env.PORT || 10000;
 
-app.use(cors());
-app.use(express.json());
-app.use(express.static(__dirname));
-
-// روت ورود سریع مخصوص ارائه (بدون گیر کردن و قفل شدن)
-app.post('/api/login', (req, res) => {
-  const { username, password } = req.body || {};
+const server = http.createServer((req, res) => {
+  const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
   
-  // تایید فوری برای صمدی یا هر کاربری که وارد کردی
-  return res.json({
-    success: true,
-    token: userStmt.token,
-    user: {
-      username: username || 'a.samadi',
-      displayName: 'علی صمّدی',
-      role: 'staff',
-      databaseBacked: true
+  // تنظیم هدرهای CORS
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-app-token, x-app-secret-c6fef1e9');
+
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
+  // روت ورود سریع
+  if (parsedUrl.pathname === '/api/auth/login' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ 
+        success: true, 
+        token: "userStmt.token", 
+        role: "staff", 
+        name: "علی صمّدی" 
+      }));
+    });
+    return;
+  }
+
+  // روت‌های عمومی و API
+  if (parsedUrl.pathname.startsWith('/api/')) {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, message: 'OK' }));
+    return;
+  }
+
+  // سرو کردن فایل‌های استاتیک فرانت‌اند
+  let filePath = path.join(__dirname, parsedUrl.pathname === '/' ? 'index.html' : parsedUrl.pathname);
+  fs.readFile(filePath, (err, data) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('صفحه یافت نشد');
+    } else {
+      let ext = path.extname(filePath);
+      let contentType = 'text/html';
+      if (ext === '.js') contentType = 'application/javascript';
+      if (ext === '.css') contentType = 'text/css';
+      if (ext === '.webp') contentType = 'image/webp';
+      
+      res.writeHead(200, { 'Content-Type': contentType });
+      res.end(data);
     }
   });
 });
 
-// پذیرش بدون خطای دیتای فاکتورها و مانیفست
-app.all('/api/*', (req, res) => {
-  return res.json({ success: true, message: 'ok' });
-});
-
-// باز کردن صفحه اصلی لاگین
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
-
-app.listen(PORT, () => {
-  console.log(`Demo Server running on port ${PORT}`);
+server.listen(PORT, () => {
+  console.log(`Node Bridge Server ready on port ${PORT}`);
 });

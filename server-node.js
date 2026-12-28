@@ -3,7 +3,7 @@ import initSqlJs from 'sql.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import workerHandler, { schema } from './server.js';
+import workerHandler from './server.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,11 +20,10 @@ if (fs.existsSync(DB_FILE)) {
   db = new SQL.Database(filebuffer);
 } else {
   db = new SQL.Database();
-  if (schema) {
+  if (workerHandler.schema) {
     try {
-      db.run(schema);
-      const data = db.export();
-      fs.writeFileSync(DB_FILE, Buffer.from(data));
+      db.run(workerHandler.schema);
+      fs.writeFileSync(DB_FILE, Buffer.from(db.export()));
     } catch (e) {
       console.error('Schema init error:', e.message);
     }
@@ -33,8 +32,7 @@ if (fs.existsSync(DB_FILE)) {
 
 function saveDb() {
   try {
-    const data = db.export();
-    fs.writeFileSync(DB_FILE, Buffer.from(data));
+    fs.writeFileSync(DB_FILE, Buffer.from(db.export()));
   } catch (e) {
     console.error('Save DB error:', e.message);
   }
@@ -47,32 +45,50 @@ class D1PreparedStatement {
     this.bindings = bindings;
   }
   bind(...args) {
-    return new D1PreparedStatement(this.database, this.query, args);
+    const flatArgs = args.length === 1 && Array.isArray(args[0]) ? args[0] : args;
+    return new D1PreparedStatement(this.database, this.query, flatArgs);
   }
   async first(col) {
-    const stmt = this.database.prepare(this.query);
-    stmt.bind(this.bindings);
-    if (stmt.step()) {
-      const row = stmt.getAsObject();
+    try {
+      const stmt = this.database.prepare(this.query);
+      if (this.bindings && this.bindings.length) {
+        stmt.bind(this.bindings);
+      }
+      if (stmt.step()) {
+        const row = stmt.getAsObject();
+        stmt.free();
+        return col ? row[col] : row;
+      }
       stmt.free();
-      return col ? row[col] : row;
+    } catch (e) {
+      console.error('SQL first error:', e.message, 'Query:', this.query);
     }
-    stmt.free();
     return null;
   }
   async all() {
     const results = [];
-    const stmt = this.database.prepare(this.query);
-    stmt.bind(this.bindings);
-    while (stmt.step()) {
-      results.push(stmt.getAsObject());
+    try {
+      const stmt = this.database.prepare(this.query);
+      if (this.bindings && this.bindings.length) {
+        stmt.bind(this.bindings);
+      }
+      while (stmt.step()) {
+        results.push(stmt.getAsObject());
+      }
+      stmt.free();
+    } catch (e) {
+      console.error('SQL all error:', e.message, 'Query:', this.query);
     }
-    stmt.free();
     return { results, success: true };
   }
   async run() {
-    this.database.run(this.query, this.bindings);
-    saveDb();
+    try {
+      this.database.run(this.query, this.bindings);
+      saveDb();
+    } catch (e) {
+      console.error('SQL run error:', e.message, 'Query:', this.query);
+      throw e;
+    }
     return { success: true, meta: { changes: 1 } };
   }
 }
@@ -85,8 +101,8 @@ const env = {
     async batch(statements) {
       const results = [];
       for (const s of statements) {
-        db.run(s.query, s.bindings || []);
-        results.push({ success: true });
+        const res = db.run(s.query, s.bindings || []);
+        results.push({ success: true, meta: { changes: res ? 1 : 0 } });
       }
       saveDb();
       return results;
@@ -94,15 +110,24 @@ const env = {
   }
 };
 
+app.use(express.json({ limit: '20mb' }));
+app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 app.use(express.static(__dirname));
-app.use(express.raw({ type: '*/*', limit: '20mb' }));
 
-app.all('*', async (req, res) => {
+app.all('/api/*', async (req, res) => {
   try {
     const fullUrl = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
     const headers = new Headers();
+
     for (const [key, value] of Object.entries(req.headers)) {
-      if (value) headers.set(key, Array.isArray(value) ? value.join(', ') : value);
+      if (value) {
+        const valStr = Array.isArray(value) ? value.join(', ') : value;
+        headers.set(key, valStr);
+        // اگر توکن با پیشوند کلاینت ارسال شده باشد، به عنوان x-app-token نیز ست می‌شود
+        if (key.toLowerCase().startsWith('x-app-secret-')) {
+          headers.set('x-app-token', valStr);
+        }
+      }
     }
 
     const init = {
@@ -110,8 +135,9 @@ app.all('*', async (req, res) => {
       headers: headers
     };
 
-    if (req.method !== 'GET' && req.method !== 'HEAD' && req.body) {
-      init.body = req.body;
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      init.body = JSON.stringify(req.body);
+      headers.set('content-type', 'application/json');
     }
 
     const webReq = new Request(fullUrl, init);
@@ -124,12 +150,11 @@ app.all('*', async (req, res) => {
       return res.send(buffer);
     }
   } catch (e) {
-    console.error('Request error:', e);
+    console.error('API bridge error:', e);
   }
-
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.status(500).json({ error: 'Internal Bridge Error' });
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Ready on port ${PORT}`);
+  console.log(`Node Bridge Server ready on port ${PORT}`);
 });

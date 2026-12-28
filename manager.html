@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0f4f8">
+  <title>Royal Manager</title>
+  <link rel="stylesheet" href="jalali-date-picker.css">
+  <link rel="stylesheet" href="manager.css">
+  <link rel="stylesheet" href="manager-desktop.css">
+  <link rel="stylesheet" href="manager-live.css">
+  <script type="module" src="manager.js"></script>
+</head>
+<body>
+  <div class="manager-app">
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="باز کردن ناوبری گزارش‌ها" aria-expanded="false"><i></i><i></i><i></i></button>
+      <button class="back-button" id="back-button" type="button" hidden>بازگشت به داشبورد</button>
+      <div class="topbar-actions"><button class="manager-exit" id="manager-logout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg>خروج</button></div>
+    </header>
+    <main id="main-content" class="main-content">
+      <header class="exec-header">
+        <div class="exec-welcome"><span class="exec-eyebrow">ROYAL JEANS <i></i> EXECUTIVE PORTAL</span><h1>خوش آمدید، مدیریت سیستم خروج بار</h1><p>رویال جینز <span>|</span> نمای زندهٔ عملیات خروج</p></div>
+        <section class="exec-filter" aria-label="فیلتر بازه زمانی گزارش‌ها"><div class="exec-filter-heading"><span class="filter-orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/></svg></span><div><strong>بازهٔ گزارش</strong><small>انتخاب تاریخ شمسی برای تمام داده‌ها</small></div></div><div class="exec-filter-controls"><label class="exec-date-label">از تاریخ<span class="jalali-control" data-jalali-control><input type="hidden" id="global-date-from" data-jalali-value><input type="text" class="jalali-display" data-jalali-display readonly placeholder="تاریخ شروع"><button class="jalali-trigger" type="button" data-jalali-trigger aria-label="انتخاب تاریخ شروع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H5z"/></svg></button></span></label><label class="exec-date-label">تا تاریخ<span class="jalali-control" data-jalali-control><input type="hidden" id="global-date-to" data-jalali-value><input type="text" class="jalali-display" data-jalali-display readonly placeholder="تاریخ پایان"><button class="jalali-trigger" type="button" data-jalali-trigger aria-label="انتخاب تاریخ پایان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H5z"/></svg></button></span></label><button id="global-report-search" class="exec-search-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>جستجوی هوشمند</span><i>↗</i></button></div><p id="report-load-status" class="exec-filter-status" role="status">بازه را انتخاب کنید و برای دریافت گزارش‌های نهایی جستجو را بزنید.</p></section>
+      </header>
+      <section class="welcome-view" id="welcome-view" aria-label="داشبورد اجرایی">
+        <div class="exec-kpi-grid">
+          <article class="exec-kpi-card load-kpi"><div class="exec-kpi-heading"><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V8l8-4 8 4v10l-8 4-8-4Z"/><path d="m4 8 8 4 8-4M12 12v10M8 6l8 4"/></svg></span><span>بار خروجی نهایی</span><b class="kpi-status-dot"></b></div><strong id="kpi-total-loads">—</strong><div class="kpi-chart-wrap"><svg class="kpi-sparkline" id="kpi-sparkline" viewBox="0 0 240 54" preserveAspectRatio="none" aria-label="روند روزانه خروج بار"></svg></div><small id="kpi-load-detail">پس از جستجوی بازه نمایش داده می‌شود</small></article>
+          <article class="exec-kpi-card value-kpi"><div class="exec-kpi-heading"><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>ارزش کالاهای خارج‌شده</span></div><strong id="kpi-total-value">— <small>ریال</small></strong><div id="kpi-growth" class="kpi-growth"><span>مقایسه با بازهٔ قبل</span><b>—</b></div><small id="kpi-value-detail">صرفاً فاکتورهای نهایی‌شده</small></article>
+          <article class="exec-kpi-card methods-kpi"><div class="exec-kpi-heading"><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19a9 9 0 1 1 16 0M12 12l5-4M5 19h14"/></svg></span><span>تفکیک روش‌های ارسال</span></div><div class="methods-kpi-body"><div class="exec-donut" id="exec-method-donut"><div><strong id="kpi-method-total">—</strong><small>ردیف خروج</small></div></div><div class="exec-method-legend" id="exec-method-legend"><span class="legend-empty">پس از جستجو</span></div></div><small>ترکیب بارهای قطعی در بازه</small></article>
+        </div>
+        <div class="exec-lower-grid">
+          <section class="exec-clock-card" aria-label="ساعت سیستم و نشانگرهای بازه دیسپچ"><div class="clock-card-top"><div><span class="exec-eyebrow">PRECISION · 24H SYSTEM</span><h2>زمان سیستم</h2></div><span class="clock-live-mark"><i></i>LIVE</span></div><div class="exec-clock-face"><svg id="exec-clock-svg" viewBox="0 0 340 340" role="img" aria-label="ساعت آنالوگ سیستم"><defs><linearGradient id="exec-clock-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbe5ef"/><stop offset=".22" stop-color="#74879c"/><stop offset=".45" stop-color="#e3eaf1"/><stop offset=".68" stop-color="#8292a4"/><stop offset="1" stop-color="#d5e0e9"/></linearGradient><radialGradient id="exec-clock-face" cx="38%" cy="24%"><stop offset="0" stop-color="#324764"/><stop offset="1" stop-color="#18263c"/></radialGradient></defs><circle class="exec-clock-shell" cx="170" cy="170" r="158"/><circle class="exec-clock-dial" cx="170" cy="170" r="145"/><circle class="exec-clock-track" cx="170" cy="170" r="147"/><g id="dispatch-ranges"></g><g id="exec-clock-ticks"></g><text class="exec-clock-number" x="170" y="53">۱۲</text><text class="exec-clock-number" x="287" y="170">۳</text><text class="exec-clock-number" x="170" y="287">۶</text><text class="exec-clock-number" x="53" y="170">۹</text><line id="exec-hour-hand" class="exec-hand hour-hand" x1="170" y1="170" x2="170" y2="111"/><line id="exec-minute-hand" class="exec-hand minute-hand" x1="170" y1="170" x2="170" y2="79"/><line id="exec-second-hand" class="exec-hand second-hand" x1="170" y1="181" x2="170" y2="61"/><circle class="exec-clock-hub" cx="170" cy="170" r="6"/></svg></div><div class="exec-clock-readout"><strong id="exec-clock-digital">--:--:--</strong><span id="exec-clock-date">—</span></div><div class="clock-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+          <section class="exec-flow-card"><div class="exec-card-heading"><div><span class="exec-eyebrow">LIVE DISTRIBUTION</span><h2>حجم بار در روش‌های ارسال</h2></div><span class="flow-range-chip" id="flow-range-label">بازه انتخابی</span></div><div class="exec-flow-bars" id="exec-flow-bars"><p>برای مشاهدهٔ نمودار، بازهٔ تاریخ را جستجو کنید.</p></div></section>
+        </div>
+      </section>
+      <section class="report-view" id="report-view" hidden aria-live="polite">
+        <div class="official-report-head" id="official-report-head" hidden><strong>ROYAL JEANS</strong><span>گزارش رسمی مدیریت · <b id="official-report-date"></b></span></div>
+        <h1 id="report-title"></h1>
+        <div class="report-actions" id="report-actions"><button id="export-report" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg> خروجی اکسل</button><button id="print-report" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg> چاپ مستقیم</button></div>
+        <div id="report-content" class="report-content"></div>
+      </section>
+    </main>
+    <button class="scrim" id="scrim" type="button" aria-label="بستن نوار بغل" hidden></button>
+    <aside class="sidebar" id="sidebar" aria-label="گزینه‌های گزارش" aria-hidden="true">
+      <nav id="report-menu">
+        <button class="menu-option" type="button" data-report="invoices"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><span>تعداد کلی فاکتورها</span></button>
+        <button class="menu-option" type="button" data-report="cities"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-7h6v7"/></svg><span>شهرهای پرخروج</span></button>
+        <button class="menu-option" type="button" data-report="customers"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c.5-3.5 2.5-5.5 6-5.5s5.5 2 6 5.5M16 5.5a3 3 0 0 1 0 5.8M17 14c2.5.5 3.8 2.4 4 5"/></svg><span>مشتری‌های برتر</span></button>
+        <button class="menu-option" type="button" data-report="weekdays"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11m5 9V5m6 15v-7m5 7V8"/><path d="M2 21h20"/></svg><span>روزهای پرترافیک</span></button>
+        <button class="menu-option" type="button" data-report="value"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20m5-16H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>ارزش کالا</span></button>
+        <button class="menu-option" type="button" data-report="business"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/><path d="M16 7h4v4"/></svg><span>مقایسه عملکرد</span></button>
+      </nav>
+    </aside>
+  </div>
+</body>
+</html>

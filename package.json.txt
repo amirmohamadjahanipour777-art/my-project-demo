@@ -1,0 +1,13 @@
+{
+  "name": "project-demo",
+  "version": "1.0.0",
+  "description": "Live Demo Presentation",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

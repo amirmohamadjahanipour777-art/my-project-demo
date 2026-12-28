@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eef4fb">
+  <title>مدیریت پیام‌ها</title><link rel="icon" href="uploads/download-2.webp"><link rel="stylesheet" href="invoice-messenger.css"><link rel="stylesheet" href="invoice-messenger-pro.css"><script type="module" src="invoice-messenger.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="invoice-messenger.html"><img src="uploads/download-2.webp" alt="Royal Jeans"><span>ROYAL <b>JEANS</b><small>چاپ و پیگیری فاکتورها</small></span></a><div class="account"><span id="user-label">m.aeini</span><button id="logout" type="button">خروج</button></div></header>
+  <main class="shell">
+    <section class="welcome-card"><span class="eyebrow">مدیریت مکاتبات فاکتور</span><h1>پنل ارتباطات فاکتور</h1><p>ارسال و پیگیری اطلاعیه‌های مرتبط با فاکتورهای انضمام.</p></section>
+    <section class="panel compose-panel"><div class="section-title"><span class="icon">↗</span><div><h2>ارسال اطلاعیه فاکتورهای انضمام</h2><small>اطلاعیه در کارتابل گیرنده‌های انتخاب‌شده ثبت می‌شود.</small></div></div>
+      <form id="message-form"><label>گیرندهٔ اطلاعیه<select id="recipient" name="recipient" required><option value="a.samadi">A.Samadi</option><option value="a.hoseinpour">A.Hoseinpour</option><option value="both">ارسال برای هر دو گیرنده</option></select></label><label>متن اطلاعیه<textarea id="message" name="message" rows="5" maxlength="2000" required placeholder="شماره فاکتورهای انضمام یا توضیحات لازم را وارد کنید…"></textarea></label><div class="form-footer"><span id="form-status" role="status"></span><button id="send-button" type="submit">ارسال اطلاعیه <span aria-hidden="true">←</span></button></div></form>
+    </section>
+    <section class="panel history-panel"><div class="section-title"><span class="icon pale">▤</span><div><h2>سوابق ارسال</h2><small>فهرست اطلاعیه‌های ارسال‌شده از این حساب</small></div></div><div id="history" class="history-list"><div class="empty-state">در حال دریافت سوابق…</div></div></section>
+  </main>
+</body>
+</html>

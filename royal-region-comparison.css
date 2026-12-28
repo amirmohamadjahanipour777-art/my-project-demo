@@ -1,0 +1,48 @@
+.region-comparison-view[hidden]{display:none!important}
+.region-comparison-view{padding-bottom:42px}
+.region-compare-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:8px 0 18px;padding:16px;border:1px solid rgba(210,180,110,.16);border-radius:15px;background:linear-gradient(135deg,rgba(20,29,44,.9),rgba(11,16,27,.92))}
+.region-select-field{display:grid;gap:7px;min-width:190px;color:#aeb7c7;font-size:11px}
+.region-select-field select{height:43px;min-width:190px;padding:0 12px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:#111a29;color:#f4f2eb;font:inherit;outline:none}
+.region-select-field select:focus{border-color:rgba(216,196,135,.6);box-shadow:0 0 0 3px rgba(216,196,135,.1)}
+.region-add-button{height:43px;padding:0 18px;border:1px solid rgba(216,196,135,.4);border-radius:9px;background:linear-gradient(120deg,#d5bb77,#ac8d50);color:#171611;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.region-add-button:hover{filter:brightness(1.08)}
+.region-year-field{min-width:132px;margin-inline-start:auto}
+.region-year-field select{min-width:132px}
+.region-selected{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}
+.region-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 9px 7px 6px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.035);color:#e8e9ed;font-size:11px}
+.region-chip>span{position:relative;padding-inline-start:12px}.region-chip>span:before{content:"";position:absolute;inset-inline-start:0;top:50%;width:7px;height:7px;border-radius:50%;background:var(--region-color);transform:translateY(-50%)}
+.region-remove{display:grid;place-items:center;width:23px;height:23px;border:0;border-radius:50%;background:rgba(255,255,255,.075);color:#bfc5cf;font-size:18px;line-height:1;cursor:pointer}
+.region-remove:hover{background:rgba(230,106,116,.2);color:#ff9c9c}
+.region-status{min-height:22px;margin:0 2px 10px;color:#9ba6b7;font-size:11px}.region-status.is-error{color:#f09c9c}
+.region-chart-panel{width:100%;overflow:hidden;padding:19px 20px 11px;border:1px solid rgba(255,255,255,.075);border-radius:17px;background:linear-gradient(150deg,rgba(18,27,43,.96),rgba(11,16,27,.97));box-shadow:0 18px 45px rgba(0,0,0,.18)}
+.region-legend{display:flex;align-items:center;gap:9px 17px;flex-wrap:wrap;min-height:31px;margin:0 0 13px}
+.region-legend-item{display:inline-flex;align-items:center;gap:7px;color:#dfe2e8;font-size:11px}.region-legend-swatch{width:20px;height:3px;border-radius:5px;box-shadow:0 0 10px currentColor}
+.region-empty{display:grid;place-items:center;min-height:230px;color:#8994a5;font-size:12px;text-align:center}
+.region-chart-wrap{position:relative;width:100%;overflow-x:auto;scrollbar-color:rgba(210,180,110,.28) transparent;scrollbar-width:thin}
+.region-chart{display:block;width:100%;min-width:760px;height:auto;overflow:visible}
+.region-chart .region-gridline{stroke:rgba(255,255,255,.075);stroke-width:1;stroke-dasharray:3 6}
+.region-chart .region-axis-line,.region-chart .region-axis-tick{stroke:rgba(255,255,255,.2);stroke-width:1}
+.region-chart .region-axis-label{fill:#8f9bac;font:11px system-ui,sans-serif}
+.region-chart .region-month-label{fill:#bbc2ce;font:12px system-ui,sans-serif}
+.region-chart .region-axis-title{fill:#d5d9e0;font:12px system-ui,sans-serif}
+.region-chart .region-line{filter:drop-shadow(0 0 5px rgba(75,170,220,.18))}
+.region-chart .region-point{cursor:pointer;transition:r .12s ease,filter .12s ease}
+.region-chart .region-point:hover,.region-chart .region-point:focus{r:10;filter:drop-shadow(0 0 6px currentColor);outline:none}
+.region-detail-dialog{width:min(1080px,calc(100vw - 26px));max-height:min(86vh,900px);padding:0;border:1px solid rgba(218,190,119,.28);border-radius:17px;background:#111824;color:#eee;box-shadow:0 24px 90px rgba(0,0,0,.65)}
+.region-detail-dialog::backdrop{background:rgba(3,6,11,.76);backdrop-filter:blur(5px)}
+.region-detail-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:19px 22px 14px;border-bottom:1px solid rgba(255,255,255,.07)}
+.region-detail-header h2{margin:0;color:#f3ecda;font-size:17px;font-weight:650}
+.region-detail-close{flex:none;width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.04);color:#e6e8eb;font:inherit;font-size:23px;line-height:1;cursor:pointer}
+.region-detail-close:hover{background:rgba(255,255,255,.1)}
+.region-detail-search-wrap{padding:14px 20px 4px}
+.region-detail-search{width:100%;height:42px;padding:0 13px;border:1px solid rgba(255,255,255,.11);border-radius:9px;outline:0;background:#0b111b;color:#f2f2f2;font:inherit;font-size:12px}
+.region-detail-search:focus{border-color:rgba(216,196,135,.6);box-shadow:0 0 0 3px rgba(216,196,135,.1)}
+.region-detail-status{min-height:20px;padding:2px 22px 8px;color:#aab4c2;font-size:11px}
+.region-detail-table-wrap{max-height:58vh;overflow:auto;margin:0 20px 20px;border:1px solid rgba(255,255,255,.075);border-radius:10px}
+.region-detail-table{width:100%;border-collapse:collapse;min-width:520px;font-size:11px}
+.region-detail-table th,.region-detail-table td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.055);text-align:right;vertical-align:top}
+.region-detail-table th{position:sticky;top:0;z-index:1;background:#1b2635;color:#d8c487;font-weight:600}
+.region-detail-table td{color:#d8dde5}.region-detail-table .region-detail-amount{color:#e2ffed;font-weight:750;font-variant-numeric:tabular-nums}
+.region-detail-table tbody tr:hover{background:rgba(255,255,255,.025)}
+.region-detail-empty{text-align:center!important;color:#929dad!important;padding:26px!important}
+@media(max-width:700px){.region-compare-controls{align-items:stretch;padding:12px}.region-select-field,.region-select-field select{width:100%;min-width:0}.region-add-button{width:100%}.region-year-field{margin-inline-start:0}.region-year-field,.region-year-field select{width:100%}.region-chart-panel{padding:13px 10px 8px}.region-detail-header{padding:15px 15px 12px}.region-detail-search-wrap{padding-inline:14px}.region-detail-table-wrap{margin-inline:14px}.region-chart{min-width:690px}}

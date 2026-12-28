@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b13">
+  <title>ROYAL JEANS</title>
+  <link rel="stylesheet" href="royal-admin.css">
+  <link rel="stylesheet" href="royal-dashboard-data.css">
+  <link rel="stylesheet" href="royal-drilldown.css">
+  <link rel="stylesheet" href="royal-region-comparison.css">
+  <link rel="stylesheet" href="royal-county-comparison.css">
+  <script type="module" src="royal-admin.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-cluster">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="بازکردن منوی کناری" aria-controls="side-menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="brand-lockup" aria-label="ROYAL JEANS MANAGEMENT PANEL">
+          <span class="brand-monogram" aria-hidden="true">RJ</span>
+          <span class="brand-copy"><strong>ROYAL <em>JEANS</em></strong><small>MANAGEMENT PANEL</small></span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="manager-identity"><span class="identity-light" aria-hidden="true"></span><span><small>مدیر اصلی</small><strong id="header-user">مدیریت ROYAL JEANS</strong></span></div>
+        <div class="live-clock" aria-label="تاریخ و ساعت"><span id="live-date"></span><span class="clock-divider" aria-hidden="true"></span><time id="live-time"></time></div>
+      </div>
+      <div class="topbar-actions">
+        <button class="action-button password-action" id="change-password-open" type="button"><span class="action-icon" aria-hidden="true">⌑</span><span>تغییر رمز</span></button>
+        <button class="action-button logout-action" id="logout" type="button"><span class="action-icon" aria-hidden="true">↪</span><span>خروج</span></button>
+      </div>
+    </header>
+
+    <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="بستن منو" hidden></button>
+    <aside class="side-menu" id="side-menu" aria-label="منوی مدیریت" aria-hidden="true" inert>
+      <div class="menu-heading"><span class="menu-kicker">ROYAL JEANS</span></div>
+      <nav class="menu-list">
+        <button class="menu-item is-active" type="button" data-section="dashboard" aria-current="page"><span class="menu-index">01</span><span class="menu-label">داشبورد اصلی</span><span class="menu-arrow" aria-hidden="true">‹</span></button>
+        <button class="menu-item" type="button" data-section="comparison"><span class="menu-index">02</span><span class="menu-label">مقایسه مشتریان</span><span class="menu-arrow" aria-hidden="true">‹</span></button>
+        <button class="menu-item" type="button" data-section="region-comparison"><span class="menu-index">03</span><span class="menu-label">مقایسه مناطق تهران</span><span class="menu-arrow" aria-hidden="true">‹</span></button>
+        <button class="menu-item" type="button" data-section="county-comparison"><span class="menu-index">04</span><span class="menu-label">مقایسه مناطق شهرستان</span><span class="menu-arrow" aria-hidden="true">‹</span></button>
+        <button class="menu-item is-disabled" type="button" disabled aria-disabled="true"><span class="menu-index">03</span><span class="menu-label">گزارش عملکرد کارمندان</span><span class="lock-mark" aria-hidden="true">—</span></button>
+        <button class="menu-item is-disabled" type="button" disabled aria-disabled="true"><span class="menu-index">04</span><span class="menu-label">گزارش مشتریان</span><span class="lock-mark" aria-hidden="true">—</span></button>
+        <button class="menu-item is-disabled" type="button" disabled aria-disabled="true"><span class="menu-index">05</span><span class="menu-label">گزارش فاکتورها</span><span class="lock-mark" aria-hidden="true">—</span></button>
+        <button class="menu-item is-disabled" type="button" disabled aria-disabled="true"><span class="menu-index">06</span><span class="menu-label">گزارش حمل‌ونقل</span><span class="lock-mark" aria-hidden="true">—</span></button>
+        <button class="menu-item menu-exit" type="button" data-logout><span class="menu-index"><span class="exit-icon" aria-hidden="true">↪</span></span><span class="menu-label">خروج</span></button>
+      </nav>
+      <div class="menu-footer"><span class="footer-rule"></span><span>ROYAL JEANS · MANAGEMENT</span></div>
+    </aside>
+
+    <main class="workspace">
+      <section class="dashboard-main-view" id="dashboard-main-view">
+      <div class="workspace-heading">
+        <div><p class="eyebrow"><span class="eyebrow-dot"></span> ROYAL JEANS <span class="eyebrow-slash">/</span> MANAGEMENT</p><h1 id="section-title">داشبورد مدیریت</h1></div>
+        <span class="workspace-code" aria-hidden="true">RJ&nbsp; / &nbsp;01</span>
+      </div>
+      <section class="workspace-stage dashboard-stage" aria-label="داشبورد مدیریت">
+        <section class="dashboard-period compact-period" aria-label="فیلتر تاریخ گزارش">
+          <span class="period-kicker">REPORT PERIOD</span>
+          <div class="filter-controls">
+            <label class="filter-field"><span>سال شمسی</span><select id="filter-year" aria-label="انتخاب سال شمسی"></select></label>
+            <label class="filter-field"><span>ماه شمسی</span><select id="filter-month" aria-label="انتخاب ماه شمسی"><option value="1">فروردین</option><option value="2">اردیبهشت</option><option value="3">خرداد</option><option value="4">تیر</option><option value="5">مرداد</option><option value="6">شهریور</option><option value="7">مهر</option><option value="8">آبان</option><option value="9">آذر</option><option value="10">دی</option><option value="11">بهمن</option><option value="12">اسفند</option></select></label>
+            <label class="filter-field"><span>هفته</span><select id="filter-week" aria-label="انتخاب کل ماه یا هفته"><option value="all">کل ماه</option></select></label>
+            <div class="filter-actions"><button id="apply-filter" class="filter-apply" type="button">اعمال فیلتر</button><button id="reset-filter" class="filter-reset" type="button">بازگشت به وضعیت پیش‌فرض</button></div>
+          </div>
+          <span class="period-summary" id="period-summary"></span>
+        </section>
+        <div class="dashboard-status" id="dashboard-status" role="status" aria-live="polite"></div>
+        <section class="dashboard-chart-grid" id="dashboard-charts" aria-label="چهار نمودار اصلی داشبورد">
+          <article class="chart-card territory-wide-card"><header class="chart-heading"><span>01</span><h2>میزان فروش مناطق تهران، حومه و البرز</h2></header><div class="chart-empty" id="tehran-chart-state" role="status"></div><div class="chart-plot" id="tehran-chart" hidden></div></article>
+          <article class="chart-card province-top-card"><header class="chart-heading"><span>02</span><h2>پرفروش‌ترین استان‌ها</h2></header><div class="chart-empty" id="top-provinces-state" role="status"></div><div class="chart-plot" id="top-provinces-chart" hidden></div></article>
+          <article class="chart-card province-low-card"><header class="chart-heading"><span>03</span><h2>کم‌فروش‌ترین استان‌ها</h2></header><div class="chart-empty" id="low-provinces-state" role="status"></div><div class="chart-plot" id="low-provinces-chart" hidden></div></article>
+          <article class="chart-card annual-card"><header class="chart-heading"><span>04</span><h2>روند فروش سالانه ROYAL JEANS</h2></header><div class="annual-chart-layout"><div class="annual-plot-wrap"><div class="chart-empty" id="annual-chart-state" role="status"></div><div class="chart-plot" id="annual-chart" hidden></div><div class="chart-tooltip" id="annual-tooltip" hidden></div></div></div></article>
+        </section>
+        <section class="month-detail" id="month-detail" hidden aria-label="گزارش ماه انتخاب‌شده">
+          <header class="detail-heading"><button class="detail-back" id="month-detail-back" type="button">بازگشت به داشبورد</button><h2 id="month-detail-title">گزارش ماه</h2></header>
+          <div class="month-detail-grid">
+            <article class="chart-card"><header class="chart-heading"><span>01</span><h3>پرفروش‌ترین استان‌ها</h3></header><div class="chart-empty" id="month-top-state" role="status"></div><div class="chart-plot" id="month-top-chart" hidden></div></article>
+            <article class="chart-card"><header class="chart-heading"><span>02</span><h3>کم‌فروش‌ترین استان‌ها</h3></header><div class="chart-empty" id="month-low-state" role="status"></div><div class="chart-plot" id="month-low-chart" hidden></div></article>
+            <article class="chart-card"><header class="chart-heading"><span>03</span><h3>میزان فروش مناطق تهران</h3></header><div class="chart-empty" id="month-tehran-state" role="status"></div><div class="chart-plot" id="month-tehran-chart" hidden></div></article>
+          </div>
+          <section class="territory-drilldown" id="month-drilldown" hidden aria-live="polite">
+            <header class="territory-drilldown-heading"><button class="detail-back" id="territory-back" type="button">بازگشت به نمودارها</button><h3 id="territory-title"></h3></header>
+            <div id="territory-customers"></div>
+            <div id="territory-invoices" hidden></div>
+          </section>
+        </section>
+      </section>
+      </section>
+      <section class="comparison-view" id="comparison-view" aria-label="مقایسه مشتریان" hidden>
+        <div class="workspace-heading">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> ROYAL JEANS <span class="eyebrow-slash">/</span> COMPARISON</p><h1>مقایسه مشتریان</h1></div>
+          <span class="workspace-code" aria-hidden="true">RJ&nbsp; / &nbsp;02</span>
+        </div>
+        <div class="compare-controls">
+          <label class="compare-year-field" for="compare-year"><span>سال شمسی</span><select id="compare-year" aria-label="انتخاب سال شمسی"></select></label>
+          <div class="compare-customer-list" id="compare-customer-list" aria-label="مشتریان برای مقایسه"></div>
+          <button class="compare-add-button" id="compare-add-customer" type="button"><span aria-hidden="true">＋</span> افزودن مشتری</button>
+          <p class="compare-status" id="compare-status" role="status" aria-live="polite"></p>
+        </div>
+        <section class="compare-chart-panel" aria-label="نمودار مقایسه مشتریان">
+          <header class="compare-chart-heading"><div><span class="compare-kicker">CUSTOMER COMPARISON</span><h2>مجموع مبلغ خرید ماهانه</h2></div></header>
+          <div class="compare-legend" id="compare-legend" aria-label="راهنمای مشتریان"></div>
+          <p class="compare-empty" id="compare-empty">مشتری‌ها را انتخاب کنید تا نمودار نمایش داده شود.</p>
+          <div class="compare-chart-wrap" id="compare-chart-wrap" hidden><svg id="compare-chart" class="compare-chart" role="img"></svg><div class="compare-tooltip" id="compare-tooltip" role="tooltip" hidden></div></div>
+        </section>
+      </section>
+      <section class="region-comparison-view" id="region-comparison-view" aria-label="مقایسه مناطق تهران" hidden>
+        <div class="workspace-heading">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> ROYAL JEANS <span class="eyebrow-slash">/</span> TEHRAN REGIONS</p><h1>مقایسه مناطق تهران</h1></div>
+          <span class="workspace-code" aria-hidden="true">RJ&nbsp; / &nbsp;03</span>
+        </div>
+        <div class="region-compare-controls">
+          <label class="region-select-field" for="region-select"><span>انتخاب منطقه</span><select id="region-select" aria-label="انتخاب منطقه"></select></label>
+          <button class="region-add-button" id="region-add" type="button">افزودن منطقه</button>
+          <label class="region-select-field region-year-field" for="region-year"><span>سال شمسی</span><select id="region-year" aria-label="انتخاب سال شمسی"></select></label>
+        </div>
+        <div class="region-selected" id="region-selected" aria-label="مناطق انتخاب‌شده"></div>
+        <p class="region-status" id="region-status" role="status" aria-live="polite"></p>
+        <section class="region-chart-panel" aria-label="نمودار فروش مناطق تهران">
+          <div class="region-legend" id="region-legend" aria-label="راهنمای رنگ مناطق"></div>
+          <p class="region-empty" id="region-empty">برای نمایش نمودار، یک یا چند منطقه اضافه کنید.</p>
+          <div class="region-chart-wrap" id="region-chart-wrap" hidden><svg id="region-chart" class="region-chart" role="img"></svg></div>
+        </section>
+      </section>
+      <section class="county-comparison-view" id="county-comparison-view" aria-label="مقایسه مناطق شهرستان" hidden>
+        <div class="workspace-heading">
+          <div><p class="eyebrow"><span class="eyebrow-dot"></span> ROYAL JEANS <span class="eyebrow-slash">/</span> گزارش شهرستان‌ها</p><h1>مقایسه مناطق شهرستان</h1></div>
+          <span class="workspace-code" aria-hidden="true">RJ&nbsp; / &nbsp;04</span>
+        </div>
+        <div class="county-controls">
+          <div class="county-province-area"><span class="county-control-label">انتخاب استان</span><div id="county-province-selects" class="county-province-selects"></div><button class="county-add-button" id="county-add-province" type="button">＋ افزودن استان</button></div>
+          <label class="county-year-field" for="county-year"><span>سال شمسی</span><select id="county-year" aria-label="انتخاب سال شمسی"></select></label>
+          <div class="county-location-area"><label for="county-location-input"><span>نام شهر یا منطقه</span><input id="county-location-input" type="search" autocomplete="off" placeholder="نام شهر یا منطقه را وارد کنید"></label><button class="county-search-button" id="county-add-location" type="button">جست‌وجو / افزودن</button></div>
+        </div>
+        <div class="county-selected" id="county-selected" aria-label="موارد انتخاب‌شده برای مقایسه"></div>
+        <p class="county-status" id="county-status" role="status" aria-live="polite"></p>
+        <section class="county-chart-panel" aria-label="نمودار مقایسه فروش مناطق شهرستان">
+          <header class="county-chart-heading"><span>مجموع مبلغ فروش ماهانه</span><strong id="county-chart-year"></strong></header>
+          <div class="county-legend" id="county-legend" aria-label="راهنمای نمودار"></div>
+          <p class="county-empty" id="county-empty" hidden></p>
+          <div class="county-chart-wrap" id="county-chart-wrap" hidden><svg id="county-chart" class="county-chart" role="img"></svg><div class="county-tooltip" id="county-tooltip" role="tooltip" hidden></div></div>
+        </section>
+      </section>
+      <section class="month-report-view" id="month-report-view" aria-label="گزارش ماه انتخاب‌شده" hidden>
+        <header class="month-report-header">
+          <button class="customers-back-button" id="month-report-back" type="button"><span aria-hidden="true">→</span> بازگشت به صفحه قبل</button>
+          <div class="month-report-title-wrap"><p class="customers-view-kicker">ROYAL JEANS · MONTH REPORT</p><h1 id="month-report-title">گزارش ماه</h1></div>
+        </header>
+        <div class="month-report-summary" aria-label="خلاصه فروش ماه">
+          <div><span>جمع فروش ماه</span><strong id="month-report-sales">۰ ریال</strong></div>
+          <div><span>تعداد سفارش‌ها</span><strong id="month-report-orders">۰</strong></div>
+        </div>
+        <div class="dashboard-chart-grid month-report-grid" id="month-report-charts" aria-label="نمودارهای ماه انتخاب‌شده"></div>
+      </section>
+      <section class="customers-view" id="customers-view" aria-label="مشتریان مقصد" hidden>
+        <header class="customers-view-header">
+          <button class="customers-back-button" id="customers-back" type="button"><span aria-hidden="true">→</span> بازگشت به داشبورد</button>
+          <div class="customers-view-heading"><p class="customers-view-kicker">ROYAL JEANS · CUSTOMER REPORT</p><h1 id="customers-view-title">مشتریان</h1><p id="customers-view-period" class="customers-view-period"></p></div>
+        </header>
+        <div class="customer-search" id="customers-view-search" hidden><label for="customers-view-search-input">جست‌وجو در مشتریان این منطقه</label><input id="customers-view-search-input" type="search" inputmode="search" autocomplete="off" placeholder="نام یا کد مشتری را وارد کنید"><span class="customer-search-status" id="customers-view-search-status" role="status" aria-live="polite"></span></div>
+        <div class="customers-list" id="customers-view-list"></div>
+        <div class="customers-empty" id="customers-view-empty" role="status" hidden>برای مقصد انتخاب‌شده در بازهٔ فعلی خریدی ثبت نشده است.</div>
+      </section>
+      <section class="customer-annual-view" id="customer-annual-view" aria-label="تحلیل سالانه مشتری" hidden>
+        <header class="customer-analysis-header">
+          <button class="customers-back-button" id="customer-annual-back" type="button"><span aria-hidden="true">→</span> بازگشت به لیست مشتریان</button>
+          <div class="customer-analysis-heading"><p class="customers-view-kicker">CUSTOMER ANNUAL TREND</p><h1 id="customer-annual-name">مشتری</h1><div class="customer-analysis-total"><span>جمع کل خرید سالانه</span><strong id="customer-annual-total">۰ ریال</strong></div><p class="customers-view-period" id="customer-annual-period"></p></div>
+        </header>
+        <article class="customer-analysis-card"><header class="customer-analysis-card-heading"><span>۱۲ ماه شمسی</span><strong id="customer-annual-year"></strong></header><div class="customer-analysis-chart-wrap"><div class="customer-analysis-chart" id="customer-annual-chart"></div><div class="customer-chart-tooltip" id="customer-annual-tooltip" role="tooltip" hidden></div></div><p class="customer-analysis-empty" id="customer-annual-empty" role="status" hidden>برای این مشتری در بازهٔ انتخاب‌شده داده‌ای ثبت نشده است.</p></article>
+      </section>
+      <section class="customer-daily-view" id="customer-daily-view" aria-label="ریز خرید روزانه مشتری" hidden>
+        <header class="customer-analysis-header">
+          <button class="customers-back-button" id="customer-daily-back" type="button"><span aria-hidden="true">→</span> بازگشت به روند سالانه مشتری</button>
+          <div class="customer-analysis-heading"><p class="customers-view-kicker">DAILY PURCHASE DETAIL</p><h1 id="customer-daily-name">مشتری</h1><div class="customer-daily-summary"><span id="customer-daily-month">ماه</span><strong id="customer-daily-total">۰ ریال</strong></div></div>
+        </header>
+        <article class="customer-analysis-card daily-analysis-card"><header class="customer-analysis-card-heading"><span>خرید روزانه</span><strong id="customer-daily-year"></strong></header><div class="customer-analysis-chart-wrap"><div class="customer-analysis-chart daily-customer-chart" id="customer-daily-chart"></div><div class="customer-chart-tooltip" id="customer-daily-tooltip" role="tooltip" hidden></div></div><p class="customer-analysis-empty" id="customer-daily-empty" role="status" hidden>برای این مشتری در بازهٔ انتخاب‌شده داده‌ای ثبت نشده است.</p></article>
+      </section>
+      </main>
+  </div>
+
+  <dialog class="region-detail-dialog" id="region-detail-dialog" aria-labelledby="region-detail-title">
+    <header class="region-detail-header"><h2 id="region-detail-title">جزئیات سفارش‌های منطقه در ماه</h2><button class="region-detail-close" id="region-detail-close" type="button" aria-label="بستن پنجره">×</button></header>
+    <div class="region-detail-search-wrap"><input class="region-detail-search" id="region-detail-search" type="search" autocomplete="off" placeholder="جست‌وجو در فهرست مشتری‌ها" aria-label="جست‌وجو در سفارش‌ها"></div>
+    <p class="region-detail-status" id="region-detail-status" role="status" aria-live="polite"></p>
+    <div class="region-detail-table-wrap"><table class="region-detail-table"><thead><tr><th>کد مشتری</th><th>نام مشتری</th><th>مبلغ خرید</th></tr></thead><tbody id="region-detail-body"></tbody></table></div>
+  </dialog>
+  <dialog class="password-dialog" id="change-password-dialog">
+    <form id="change-password-form">
+      <div class="dialog-heading"><span class="dialog-kicker">ACCOUNT SECURITY</span><button id="change-password-close" class="dialog-close" type="button" aria-label="بستن">×</button></div>
+      <h2>تغییر رمز عبور</h2>
+      <label>رمز فعلی<input id="current-password" type="password" autocomplete="current-password" required></label>
+      <label>رمز جدید<input id="new-password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>تکرار رمز جدید<input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p id="password-status" role="status" aria-live="polite"></p>
+      <button class="dialog-submit" type="submit">ذخیره رمز جدید</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8fd">
+  <title>پنل خروج بار</title>
+  <link rel="icon" href="uploads/download-2.webp">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="page-title">
+      <div class="form-side">
+        <a class="brand" href="index.html" aria-label="ROYAL JEANS">
+          <img class="brand-logo" src="uploads/download-2.webp" alt="ROYAL JEANS">
+        </a>
+
+        <div class="welcome">
+          <span class="eyebrow">سامانه مدیریت فاکتور خروج بار</span>
+          <h1 id="page-title">ورود به حساب کاربری</h1>
+          <p>برای مدیریت فرآیند خروج بار، وارد حساب خود شوید.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <label for="username">نام کاربری</label>
+          <div class="input-wrap">
+            <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.4-3.5 2.8-5.5 7-5.5s6.6 2 7 5.5"/></svg>
+            <input id="username" name="username" type="text" autocomplete="username" placeholder="نام کاربری خود را وارد کنید" required>
+          </div>
+
+          <div class="password-label">
+            <label for="password">رمز عبور</label>
+          </div>
+          <div class="input-wrap">
+            <svg class="field-icon lock-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="رمز عبور خود را وارد کنید" required>
+            <button class="visibility-toggle" type="button" aria-label="نمایش رمز عبور" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          <button class="submit-button" type="submit">ورود به پنل <span aria-hidden="true">←</span></button>
+        </form>
+
+        <div class="secure-note"><span class="secure-dot"></span> نشست ورود روی این دستگاه ذخیره می‌شود</div>
+      </div>
+
+      <aside class="visual-side" aria-hidden="true">
+        <div class="visual-grid"></div>
+        <div class="side-top"><span class="status-dot"></span> مرکز بررسی فاکتورها</div>
+        <div class="illustration">
+          <div class="invoice-stack">
+            <div class="invoice-back"></div>
+            <div class="invoice-paper">
+              <div class="invoice-head"><span class="invoice-symbol"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4M8 12h8M8 15h8M8 18h4"/></svg></span><span class="invoice-label">گزارش بار</span></div>
+              <div class="invoice-number">شماره فاکتور <strong>RJ-24018</strong></div>
+              <div class="invoice-rule"></div>
+              <div class="invoice-row"><i></i><b></b></div>
+              <div class="invoice-row short"><i></i><b></b></div>
+              <div class="invoice-row"><i></i><b></b></div>
+              <div class="invoice-total"><span>جمع کل</span><b></b></div>
+              <div class="invoice-stamp"><span>✓</span> ثبت‌شده</div>
+            </div>
+          </div>
+        </div>
+        <div class="visual-caption">
+          <div class="caption-rule"></div>
+          <p>قدم‌های کوچک،<br><strong>نتیجه‌های بزرگ.</strong></p>
+          <span>سامانه مدیریت خروج فاکتورهای Royal Jeans</span>
+        </div>
+        <div class="side-index"><span>01</span><i></i><span>03</span></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>© ROYAL JEANS</span><span>سامانه مدیریت خروج بار</span></footer>
+  </main>
+</body>
+</html>

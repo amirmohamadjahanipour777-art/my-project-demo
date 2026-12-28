@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf2ff">
+  <title>آرشیو لیست‌ها</title>
+  <link rel="icon" href="uploads/download-2.webp">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="lists.css">
+  <script type="module" src="lists.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="dashboard.html" aria-label="ROYAL JEANS"><img src="uploads/download-2.webp" alt="ROYAL JEANS"></a>
+    <div class="topbar-rule"></div><span class="topbar-title">مدیریت خروج بار</span>
+    <div class="user-badge"><span class="user-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.4-3.5 2.8-5.5 7-5.5s6.6 2 7 5.5"/></svg></span><span id="current-user">کاربر سامانه</span></div>
+    <button class="logout-button" id="logout-button" type="button">خروج</button>
+  </header>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="section-label">منوی اصلی</div>
+      <button class="menu-button" id="create-list-toggle" type="button" aria-expanded="false" aria-controls="create-list-menu"><span class="plus-icon" aria-hidden="true">+</span><span>ایجاد لیست</span><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+      <div class="submenu" id="create-list-menu" hidden></div>
+      <div class="section-label secondary-label">آرشیو</div>
+      <button class="menu-button archive-toggle" id="lists-toggle" type="button" aria-expanded="true" aria-controls="lists-menu"><span class="plus-icon archive-icon" aria-hidden="true">▤</span><span>لیست‌ها</span><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+      <div class="submenu" id="lists-menu"></div>
+    </aside>
+    <main class="workspace archive-workspace">
+      <header class="archive-title"><div><span>ROYAL JEANS</span><h1 id="archive-heading">لیست‌ها</h1></div><span class="archive-type" id="archive-type">—</span></header>
+      <section class="calendar-card" aria-label="تقویم انتخاب تاریخ">
+        <div class="calendar-top">
+          <div class="calendar-month" id="calendar-month">—</div>
+          <div class="month-controls"><button type="button" id="prev-month" aria-label="ماه قبل">‹</button><button type="button" id="next-month" aria-label="ماه بعد">›</button></div>
+        </div>
+        <div class="calendar-weekdays" id="calendar-weekdays"></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </section>
+      <section class="day-lists">
+        <div class="day-list-heading"><div><span class="day-caption">لیست‌های روز</span><h2 id="selected-date">—</h2></div><span class="day-total" id="day-total">۰ لیست</span></div>
+        <div class="list-results" id="list-results" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

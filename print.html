@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8fd">
+  <title>فرم چاپ لیست</title>
+  <link rel="stylesheet" href="print.css"><link rel="stylesheet" href="print-refined.css"><link rel="stylesheet" href="print-account-fit.css">
+  <script type="module" src="print.js"></script>
+</head>
+<body>
+  <nav class="print-toolbar"><a href="dashboard.html">بازگشت به پنل</a><button id="print-button" type="button">چاپ فرم</button></nav>
+  <main class="paper" id="paper" aria-label="فرم خروج بار Royal Jeans">
+    <header class="paper-header">
+      <h1>ROYAL JEANS</h1>
+    </header>
+    <section class="paper-meta"><strong id="print-category">—</strong><div><span>تاریخ:</span><b id="print-date">—</b></div></section>
+    <table class="print-table">
+      <thead><tr id="print-columns"></tr></thead>
+      <tbody id="print-rows"></tbody>
+      <tfoot><tr id="print-totals"></tr></tfoot>
+    </table>
+    <p class="print-summary" id="print-summary"></p>
+    <footer class="signatures">
+      <div><span>متصدی</span><i></i><strong id="sign-operator">—</strong></div>
+      <div><span>تحویل‌دهنده</span><i></i><strong id="sign-deliverer">—</strong></div>
+      <div><span>تحویل‌گیرنده (راننده)</span><strong id="sign-driver">—</strong><i></i></div>
+    </footer>
+  </main>
+</body>
+</html>

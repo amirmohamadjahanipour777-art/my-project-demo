@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102844">
+  <title>Manager</title>
+  <link rel="stylesheet" href="manager-portal.css">
+  <script type="module" src="manager-portal.js"></script>
+</head>
+<body>
+  <main class="manager-portal">
+    <button class="portal-logout" id="manager-portal-logout" type="button">خروج</button>
+    <section class="portal-screen welcome-screen" id="welcome-screen" aria-label="خوش آمدید">
+      <div class="welcome-content">
+        <h1>خوش آمدید</h1>
+        <button class="primary-action" id="enter-menu" type="button">ورود به منو</button>
+      </div>
+    </section>
+
+    <section class="portal-screen menu-screen" id="menu-screen" hidden aria-label="منوی اصلی">
+      <div class="menu-grid">
+        <div class="menu-card collection-card" aria-disabled="true">بخش جمع‌آوری</div>
+        <div class="menu-card qc-card" aria-disabled="true">بخش QC</div>
+        <button class="menu-card exit-card" id="enter-exit" type="button">بخش خروج بار</button>
+      </div>
+    </section>
+
+    <section class="portal-screen exit-screen" id="exit-screen" hidden aria-label="بخش خروج بار">
+      <div class="category-grid" aria-label="دسته‌بندی لیست‌های خروج بار">
+        <button class="category-button" type="button" data-category="tehran">تهران</button>
+        <button class="category-button" type="button" data-category="chapar">چاپار</button>
+        <button class="category-button" type="button" data-category="tipax">تیپاکس</button>
+        <button class="category-button" type="button" data-category="karaj">کرج</button>
+        <button class="category-button" type="button" data-category="suburb">حومه تهران</button>
+        <button class="category-button county-category" type="button" data-category="county">شهرستان‌ها</button>
+      </div>
+      <p class="records-status" id="records-status" role="status" aria-live="polite">برای مشاهده اطلاعات، یک دسته را انتخاب کنید.</p>
+      <div class="records-list" id="records-list" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

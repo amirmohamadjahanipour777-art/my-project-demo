@@ -1,0 +1,34 @@
+/* Focused entry flow and physical-match dialog */
+#driver-picker-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;padding:13px 16px;border-color:#d7e5f5;background:linear-gradient(110deg,#fff,#eef6ff)}
+#driver-picker-card[hidden]{display:none!important}
+#driver-picker-card .field{margin:0}
+.config-card .config-grid{grid-template-columns:1fr}
+.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.entry-grid>.invoice-pair{grid-column:span 2}
+#city-fee-field[hidden]{display:none!important}
+#city-fee-field input{direction:ltr;text-align:center;font-weight:800;color:#22558a;background:#edf5ff}
+#entry-form .form-footer{justify-content:flex-end;gap:12px}
+.add-row{min-width:125px}
+#physical-review .review-modal{width:min(760px,100%);padding:24px;border:1px solid #d7e7f8;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f4f9ff 100%);box-shadow:0 28px 90px #0b2a4b44;color:#17395f}
+#physical-review .review-head{border-color:#e0ebf7}
+#physical-review .review-head h2{color:#174d80}
+#physical-review .review-head p{color:#71869d}
+#physical-review .review-head>button{background:#eaf3fd;color:#28659c}
+#physical-review .review-rows{padding:18px 0}
+#physical-review .review-table-wrap{overflow:hidden;border:1px solid #d4e3f3;border-radius:13px;background:#fff}
+#physical-review .physical-match-table{width:100%;min-width:0;border-collapse:collapse}
+#physical-review .physical-match-table th{position:static;padding:12px;background:#eaf3fd;color:#315e89;font-size:11px}
+#physical-review .physical-match-table td{padding:10px;border-bottom:1px solid #e7eef7;background:#fff;color:#244361}
+#physical-review .physical-match-table tr:last-child td{border-bottom:0}
+#physical-review .physical-match-table td:first-child{width:45%;min-width:0}
+#physical-review .physical-match-table td:nth-child(2),#physical-review .physical-match-table td:nth-child(3){width:27%;min-width:0}
+.physical-name-input,.physical-unit-select,.match-quantity-input{width:100%;height:42px;padding:0 11px;border:1px solid #d4e2f1;border-radius:9px;background:#f8fbff;color:#183a5d;font:700 12px Vazirmatn,Tahoma,sans-serif;outline:none}
+.physical-name-input:focus,.physical-unit-select:focus,.match-quantity-input:focus{border-color:#5d94ca;box-shadow:0 0 0 3px #367dc21a;background:#fff}
+#physical-review .match-quantity-input{height:42px;text-align:center;font-size:14px}
+#physical-review .review-message{color:#b14452}
+#physical-review .review-actions{justify-content:flex-end;padding-top:15px;border-color:#e0ebf7}
+#physical-review .review-actions button{min-width:118px;min-height:40px;border-radius:9px;font:700 11px Vazirmatn,Tahoma,sans-serif}
+#physical-review .review-actions .primary-button{background:linear-gradient(110deg,#286bab,#174b7d)}
+@media(max-width:800px){.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.entry-grid>.invoice-pair{grid-column:1/-1}}
+@media(max-width:560px){#driver-picker-card{grid-template-columns:1fr;padding:12px}.entry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.entry-grid>.field{min-width:0}.entry-grid>.invoice-pair{grid-column:1/-1}.entry-grid .free-toggle{grid-column:1/-1}#physical-review .review-modal{padding:17px 12px}#physical-review .physical-match-table th,#physical-review .physical-match-table td{padding:7px 6px}.physical-name-input,.physical-unit-select,.match-quantity-input{height:38px;font-size:10px}#physical-review .review-actions button{min-width:0;flex:1}}
+@media print{.print-method-special .print-table th:nth-child(5){width:8%}.print-method-special .print-table th:nth-child(6){width:16%}.print-method-special .print-table th:nth-child(7){width:18%}}

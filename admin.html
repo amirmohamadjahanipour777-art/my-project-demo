@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fc">
+  <title>داشبورد مدیریت</title>
+  <link rel="icon" href="uploads/download-2.webp">
+  <link rel="stylesheet" href="jalali-date-picker.css"><link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="admin.html" aria-label="ROYAL JEANS"><img src="uploads/download-2.webp" alt="ROYAL JEANS"></a>
+    <div class="brand-divider"></div><span class="topbar-title">داشبورد مدیریتی خروج بار</span>
+    <span class="admin-label">مدیر سامانه</span><button class="logout" id="logout" type="button">خروج</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-brand"><span class="side-mark">RJ</span><div><strong>Royal Jeans</strong><small>مرکز مدیریت خروج بار</small></div></div>
+      <div class="side-caption">دسترسی سریع</div>
+      <a class="side-link active" href="#overview"><span>▦</span> نمای کلی</a>
+      <a class="side-link" href="#records"><span>▤</span> حواله‌ها</a>
+      <a class="side-link" href="#analytics"><span>◷</span> تحلیل و رتبه‌بندی</a>
+      <a class="side-link" href="#activity"><span>↻</span> هشدارها و سوابق</a>
+      <div class="side-foot"><span class="live-dot"></span> داده‌های سامانه</div>
+    </aside>
+    <main class="main" id="overview">
+      <div class="page-head"><div><span class="eyebrow">ROYAL JEANS / ADMIN</span><h1>داشبورد مدیریتی خروج بار</h1><p id="range-caption">آمار بر اساس حواله‌های ثبت‌شده</p></div><div class="head-actions"><button class="outline-btn" id="backup-btn" type="button">پشتیبان اطلاعات</button><button class="outline-btn" id="print-report" type="button">چاپ گزارش</button><button class="primary-btn" id="export-csv" type="button">دریافت CSV</button></div></div>
+      <section class="setup-card" id="setup-card" hidden>
+        <div><h2>راه‌اندازی حساب‌های ثبت‌کننده</h2><p>برای فعال شدن ثبت حواله توسط a.samadi و a.hoseinpour، رمز اولیه هر حساب را تعیین کنید.</p></div>
+        <form id="setup-form"><label>a.samadi<input name="samadi" type="password" minlength="6" required autocomplete="new-password" placeholder="حداقل ۶ نویسه"></label><label>a.hoseinpour<input name="hoseinpour" type="password" minlength="6" required autocomplete="new-password" placeholder="حداقل ۶ نویسه"></label><button class="primary-btn" type="submit">ایجاد حساب‌ها</button></form><p class="setup-message" id="setup-message" role="status"></p>
+      </section>
+      <section class="filters" aria-label="فیلتر گزارش">
+        <label>از تاریخ شمسی<span class="jalali-control" data-jalali-control><input type="hidden" id="date-from" data-jalali-value><input type="text" data-jalali-display readonly placeholder="تاریخ شمسی" aria-label="از تاریخ شمسی"><button type="button" class="jalali-trigger" data-jalali-trigger aria-label="بازکردن تقویم شمسی">▦</button></span></label><label>تا تاریخ شمسی<span class="jalali-control" data-jalali-control><input type="hidden" id="date-to" data-jalali-value><input type="text" data-jalali-display readonly placeholder="تاریخ شمسی" aria-label="تا تاریخ شمسی"><button type="button" class="jalali-trigger" data-jalali-trigger aria-label="بازکردن تقویم شمسی">▦</button></span></label>
+        <label>مشتری<select id="filter-customer"><option value="">همه مشتریان</option></select></label>
+        <label>شهر مقصد<select id="filter-city"><option value="">همه شهرها</option></select></label>
+        <label>راننده<select id="filter-driver"><option value="">همه رانندگان</option></select></label>
+        <label>متصدی<select id="filter-operator"><option value="">همه متصدیان</option></select></label>
+        <label>وضعیت<select id="filter-status"><option value="">همه وضعیت‌ها</option><option value="final">نهایی</option><option value="draft">پیش‌نویس</option></select></label>
+        <button class="clear-btn" id="clear-filters" type="button">پاک‌کردن فیلترها</button>
+      </section>
+      <div class="notice" id="load-notice" role="status" hidden></div>
+      <section class="stats-grid" id="stats-grid" aria-label="آمار کلی">
+        <article class="stat-card"><div class="stat-top"><span>حواله‌های خروجی در بازه</span><i class="stat-icon blue">▤</i></div><strong id="stat-period">—</strong><small id="compare-period">مقایسه با بازه قبل</small></article>
+        <article class="stat-card"><div class="stat-top"><span>حواله‌های امروز</span><i class="stat-icon green">◷</i></div><strong id="stat-today">—</strong><small>ثبت نهایی امروز</small></article>
+        <article class="stat-card"><div class="stat-top"><span>حواله‌های ماه جاری</span><i class="stat-icon violet">▦</i></div><strong id="stat-month">—</strong><small>ثبت نهایی این ماه</small></article>
+        <article class="stat-card"><div class="stat-top"><span>مجموع اقلام در بازه</span><i class="stat-icon amber">□</i></div><strong id="stat-items">—</strong><small>بر اساس تعداد ثبت‌شده در ردیف‌ها</small></article>
+        <article class="stat-card"><div class="stat-top"><span>مشتریان فعال</span><i class="stat-icon cyan">♙</i></div><strong id="stat-customers">—</strong><small>مشتریان دارای حواله در بازه</small></article>
+        <article class="stat-card"><div class="stat-top"><span>شهرهای مقصد</span><i class="stat-icon rose">⌖</i></div><strong id="stat-cities">—</strong><small>از شهر درج‌شده در آدرس مشتری</small></article>
+      </section>
+      <section class="analytics-grid" id="analytics">
+        <article class="panel trend-panel"><div class="panel-head"><div><span class="panel-kicker">روند حواله‌های نهایی</span><h2>روند روزانه و ماهانه خروج بار</h2></div><span class="panel-badge">داده ثبت‌شده</span></div><div class="trend-tabs"><button class="trend-tab active" type="button" data-trend="daily">روزانه</button><button class="trend-tab" type="button" data-trend="monthly">ماهانه</button></div><div class="bar-chart" id="trend-chart"></div><div class="chart-empty" id="trend-empty" hidden>برای بازه انتخاب‌شده داده‌ای وجود ندارد.</div></article>
+        <article class="panel"><div class="panel-head"><div><span class="panel-kicker">توزیع خروج بار</span><h2>سهم شهرهای مقصد</h2></div></div><div class="ranking" id="city-ranking"></div><div class="chart-empty" id="city-empty" hidden>اطلاعات شهر در حواله‌های این بازه ثبت نشده است.</div></article>
+        <article class="panel"><div class="panel-head"><div><span class="panel-kicker">مشتریان ثبت‌شده</span><h2>رتبه‌بندی مشتریان</h2></div></div><div class="ranking" id="customer-ranking"></div><div class="chart-empty" id="customer-empty" hidden>در این بازه مشتری‌ای ثبت نشده است.</div></article>
+        <article class="panel compare-panel"><div class="panel-head"><div><span class="panel-kicker">مقایسه زمانی</span><h2>بازه جاری در برابر بازه قبل</h2></div></div><div class="compare-content" id="compare-content"></div><div class="chart-empty" id="compare-empty" hidden>برای مقایسه، بازه‌ای با داده انتخاب کنید.</div></article>
+      </section>
+      <section class="panel record-panel" id="records">
+        <div class="panel-head records-head"><div><span class="panel-kicker">آرشیو کامل ثبت‌ها</span><h2>مدیریت حواله‌ها</h2><small id="record-count">—</small></div><label class="search-box"><span>⌕</span><input id="search-records" type="search" placeholder="جست‌وجو در حواله‌ها..."></label></div>
+        <div class="table-wrap"><table><thead><tr><th><button data-sort="id">شماره حواله ↕</button></th><th><button data-sort="createdAt">تاریخ و ساعت ↕</button></th><th><button data-sort="customer">مشتری ↕</button></th><th><button data-sort="city">شهر مقصد ↕</button></th><th><button data-sort="driverName">راننده ↕</button></th><th>تحویل‌دهنده</th><th><button data-sort="creatorUsername">متصدی ثبت‌کننده ↕</button></th><th><button data-sort="items">اقلام ↕</button></th><th>وضعیت</th><th></th></tr></thead><tbody id="record-rows"></tbody></table></div>
+        <div class="table-empty" id="records-empty" hidden>حواله‌ای مطابق فیلتر انتخاب‌شده پیدا نشد.</div>
+        <div class="records-foot"><span id="records-footnote">جدیدترین ثبت‌ها در ابتدا</span><span>انتخاب هر ردیف برای مشاهده جزئیات</span></div>
+      </section>
+      <section class="activity-grid" id="activity">
+        <article class="panel alert-panel"><div class="panel-head"><div><span class="panel-kicker">پیگیری روزانه</span><h2>هشدارهای مدیریتی</h2></div></div><div class="alerts" id="alerts-list"></div></article>
+        <article class="panel audit-panel"><div class="panel-head"><div><span class="panel-kicker">ردیابی تغییرات</span><h2>فعالیت‌های اخیر</h2></div></div><div class="audit-list" id="audit-list"></div><div class="chart-empty" id="audit-empty" hidden>هنوز رویدادی ثبت نشده است.</div></article>
+      </section>
+      <section class="panel broadcast-panel" id="staff-broadcast"><div class="panel-head"><div><span class="panel-kicker">STAFF MESSAGES</span><h2>ارسال اعلان به کارکنان</h2></div></div><form id="broadcast-form"><label>عنوان اعلان<input name="title" maxlength="70" placeholder="مثلاً تغییر ساعت ارسال" required></label><label>متن پیام<textarea name="message" rows="3" maxlength="500" placeholder="پیام برای تمام کارکنان…" required></textarea></label><div class="broadcast-footer"><span id="broadcast-status" role="status">پیام برای پنل ثبت کارکنان روی همین دستگاه ذخیره می‌شود.</span><button class="primary-btn" type="submit">ارسال اعلان</button></div></form></section><footer class="page-footer"><span>Royal Jeans · سامانه مدیریت خروج بار</span><span id="updated-at"></span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="detail-modal" hidden><section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="modal-close" id="close-detail" type="button" aria-label="بستن">×</button><div class="detail-heading"><span class="eyebrow">ROYAL JEANS · حواله</span><h2 id="detail-title">جزئیات حواله</h2><div id="detail-meta"></div></div><div class="detail-facts" id="detail-facts"></div><div class="table-wrap detail-table-wrap"><table><thead><tr><th>کد مشتری</th><th>نام مشتری</th><th>شماره فاکتور</th><th>آدرس / شهر</th><th>منطقه</th><th>تعداد</th><th>کرایه</th><th>ارزش کالا</th></tr></thead><tbody id="detail-rows"></tbody></table></div><div class="detail-audit" id="detail-audit"></div><div class="detail-actions"><button class="outline-btn" id="print-detail" type="button">چاپ حواله</button><button class="primary-btn" id="close-detail-bottom" type="button">بستن</button></div></section></div>
+</body>
+</html>

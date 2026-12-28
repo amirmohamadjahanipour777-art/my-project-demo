@@ -1,0 +1,25 @@
+/* Two clearly separated work areas for invoice entry. */
+#driver-picker-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:15px 18px;border-color:#d5e2f0;background:linear-gradient(110deg,#fff,#f3f8ff)}
+#driver-picker-card[hidden]{display:none!important}
+#driver-picker-card .field{margin:0}
+#driver-picker-card input{height:42px}
+#entry-form .entry-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(245px,.82fr);gap:16px;align-items:stretch}
+#entry-form .operator-column{min-width:0;padding:16px;border:1px solid #cbdcf0;border-radius:15px;background:linear-gradient(145deg,#f5f9ff,#edf4fc)}
+#entry-form .entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+#entry-form .entry-grid>.field{min-width:0;margin:0}
+#entry-form .invoice-pair{grid-column:1/-1}
+#entry-form .customer-info-card{display:flex;flex-direction:column;gap:13px;min-width:0;padding:18px;border:1px solid #c7e5de;border-radius:15px;background:linear-gradient(150deg,#f0fbf8,#e7f5f1);box-shadow:inset 0 1px #fff}
+.customer-info-title{display:block;padding-bottom:8px;border-bottom:1px solid #cfe7df;color:#286e60;font-size:13px}
+#entry-form .customer-info-card .field{margin:0;color:#557c75}
+#entry-form .customer-info-card input{height:42px;border-color:#d4e9e2;background:#fff;color:#244f48;font-weight:700;cursor:default}
+#entry-form .customer-info-card input::placeholder{color:#9db7b0;font-weight:400}
+#city-fee-field[hidden]{display:none!important}#city-fee-field:not([hidden]){display:flex!important}
+#entry-form .free-toggle[hidden]{display:none!important}
+#entry-form .free-toggle{margin-top:12px;padding:11px 13px;border:1px solid #bfe5d4;border-radius:11px;background:#e8f8f0;color:#23684b}
+#entry-form .free-toggle small{color:#6c8d7d}
+#entry-form .form-footer{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-top:14px}
+#entry-form .entry-message{min-height:18px}
+#entry-form .add-row{width:100%;min-height:52px;border-radius:11px;font-size:14px;font-weight:800;box-shadow:0 8px 18px #22599520}
+@media(max-width:780px){#entry-form .entry-columns{grid-template-columns:1fr}#entry-form .customer-info-card{grid-row:2}#entry-form .operator-column{grid-row:1}}
+@media(max-width:560px){#driver-picker-card{grid-template-columns:1fr!important}#entry-form .operator-column,#entry-form .customer-info-card{padding:13px}#entry-form .entry-grid{gap:9px}}
+@media print{body.print-hoseinpour .print-table{width:100%!important;table-layout:auto!important}body.print-hoseinpour .print-table th,body.print-hoseinpour .print-table td{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;max-width:none!important}}
